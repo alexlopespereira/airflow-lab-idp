@@ -18,4 +18,13 @@ Consulte [as DAGs publicadas](dags/) e os [modelos de entrega](exemplos/). Os ar
 
 Há 20 execuções por pessoa em cada exercício. Nas atividades 7.2 e 7.3, cada execução admite até sete chamadas à fonte de dados. Só envie o código da atividade. Mantenha senhas, chaves, dados pessoais e credenciais fora dos arquivos.
 
+## Tarefas de dados
+
+Em 7.2 e 7.3, use uma coleta, a agregação diária da fonte, a validação e uma publicação. Pode usar variáveis ou combinar chamadas. O autograder reconstrói a DAG com operadores controlados e fornece um SHA-256 para conferir o arquivo publicado. O disparo e a cota ficam no serviço. Mantenha `schedule=None` e `catchup=False`.
+
+- **7.2** usa `ultimo_preco_diario` para escolher o último preço BTC/USD de cada dia completo em UTC. A [referência de coleta em lote](https://github.com/alexlopespereira/astro-dags-template/blob/main/dags/bitcoin_etl_coingecko.py) mostra o cálculo. A aula usa BigQuery e dispensa chave do CoinGecko.
+- **7.3** usa `contar_por_dia` para agrupar notificações por data de recebimento de 06 a 12/01/2025.
+
+Para enviar, basta o arquivo do exercício. Com Airflow 3 local, deixe [aula07.py](exemplos/aula07.py) ao lado do arquivo para simular a sequência de tarefas sem gravar no BigQuery. Não inclua o módulo na entrega.
+
 O exemplo [hello_demo.py](dags/hello_demo.py) mostra o que chega ao Airflow. A pasta de exemplos contém modelos para preencher, sem dados da turma.

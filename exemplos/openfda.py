@@ -1,12 +1,14 @@
 from airflow.sdk import dag
-from aula07 import extrair, validar, publicar
+from aula07 import extrair, contar_por_dia, validar, publicar
 
 
 @dag(schedule=None, catchup=False)
 def pipeline():
     dados = extrair("openfda", dias=0)
-    linhas = validar(dados)
-    pass  # Corrija o período e publique as linhas.
+    # Complete a agregação diária com contar_por_dia e corrija o período.
+    serie = dados
+    linhas = validar(serie)
+    pass  # Publique as linhas.
 
 
 pipeline()

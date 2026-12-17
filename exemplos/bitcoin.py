@@ -1,12 +1,14 @@
 from airflow.sdk import dag
-from aula07 import extrair, validar, publicar
+from aula07 import extrair, ultimo_preco_diario, validar, publicar
 
 
 @dag(schedule=None, catchup=False)
 def pipeline():
     dados = extrair("coingecko", dias=0)
-    linhas = validar(dados)
-    pass  # Corrija o período e publique as linhas.
+    # Complete a agregação diária com ultimo_preco_diario e corrija o período.
+    serie = dados
+    linhas = validar(serie)
+    pass  # Publique as linhas.
 
 
 pipeline()
