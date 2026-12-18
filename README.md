@@ -4,13 +4,11 @@ Consulte [as DAGs publicadas](dags/) e os [modelos de entrega](exemplos/). Os ar
 
 | Atividade e prompt para IA | Arquivo para editar | Como conferir |
 |---|---|---|
-| [7.1 · Minha primeira DAG](https://github.com/alexlopespereira/idp_governodigital/blob/dc3e0cc68a28c7e4c56cfa7ee4034390d6568ef8/exercicios/tutorial_7.1.md) | [minha_primeira_dag.py](exemplos/minha_primeira_dag.py) | Em **apresentar → Logs**, encontre a mensagem com seu apelido. |
-| [7.2 · Bitcoin](https://github.com/alexlopespereira/idp_governodigital/blob/dc3e0cc68a28c7e4c56cfa7ee4034390d6568ef8/exercicios/tutorial_7.2.md) | [bitcoin.py](exemplos/bitcoin.py) | Sete dias completos de preços BTC/USD no BigQuery. |
-| [7.3 · openFDA](https://github.com/alexlopespereira/idp_governodigital/blob/dc3e0cc68a28c7e4c56cfa7ee4034390d6568ef8/exercicios/tutorial_7.3.md) | [openfda.py](exemplos/openfda.py) | Sete contagens diárias de notificações no BigQuery. |
+| [7.1 · Minha primeira DAG](https://github.com/alexlopespereira/idp_governodigital/blob/main/exercicios/tutorial_7.1.md) | [minha_primeira_dag.py](exemplos/minha_primeira_dag.py) | Em **apresentar → Logs**, encontre a mensagem com seu apelido. |
+| [7.2 · Bitcoin](https://github.com/alexlopespereira/idp_governodigital/blob/main/exercicios/tutorial_7.2.md) | [bitcoin.py](exemplos/bitcoin.py) | Sete dias completos de preços BTC/USD no BigQuery. |
+| [7.3 · openFDA](https://github.com/alexlopespereira/idp_governodigital/blob/main/exercicios/tutorial_7.3.md) | [openfda.py](exemplos/openfda.py) | Sete contagens diárias de notificações no BigQuery. |
 
 ## Como encontrar sua entrega
-
-As versões dos tutoriais acima ainda mencionam o identificador técnico no nome do arquivo. Para localizar sua entrega no GitHub, use o padrão desta tabela.
 
 Procure seu nome em maiúsculas, sem acentos e com `_` entre as palavras na [pasta de DAGs](dags/). O comprovante aponta para a versão exata da entrega. Os reenvios atualizam o mesmo arquivo. Comprovantes anteriores à mudança ainda apontam para os nomes técnicos da época.
 
