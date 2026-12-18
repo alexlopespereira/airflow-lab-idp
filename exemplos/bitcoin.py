@@ -1,14 +1,29 @@
-from airflow.sdk import dag
-from aula07 import extrair, ultimo_preco_diario, validar, publicar
+from datetime import datetime, timedelta, timezone
+
+import requests
+from airflow.sdk import dag, task
+from google.cloud import bigquery
+
+from aula07 import fim_utc
+
+TABELA_DESTINO = "exercicio-7.2-MEU-NOME"
 
 
-@dag(schedule=None, catchup=False)
+@dag(dag_id="exercicio-7.2-MEU-NOME", schedule=None, catchup=False)
 def pipeline():
-    dados = extrair("coingecko", dias=0)
-    # Complete a agregação diária com ultimo_preco_diario e corrija o período.
-    serie = dados
-    linhas = validar(serie)
-    pass  # Publique as linhas.
+    @task
+    def extrair():
+        pass  # TODO Faça a requisição GET e devolva o JSON.
+
+    @task
+    def transformar(dados):
+        pass  # TODO Produza sete linhas com dia e preco_usd.
+
+    @task
+    def publicar(linhas):
+        pass  # TODO Carregue as linhas em TABELA_DESTINO e aguarde o resultado.
+
+    # TODO Encadeie as três tarefas.
 
 
 pipeline()

@@ -1,7 +1,7 @@
 from airflow.sdk import dag, task
 
 
-@dag(schedule=None, catchup=False)
+@dag(dag_id="exercicio-7.1-MEU-NOME", schedule=None, catchup=False)
 def minha_primeira_dag():
     @task
     def apresentar(nome):

@@ -1,36 +1,10 @@
-"""Offline TaskFlow preview. The classroom service supplies the live operators."""
+"""Local symbols for parsing the classroom templates. No real destination here."""
 
-from airflow.sdk import task
+from datetime import timezone
 
-
-@task
-def extrair(fonte, dias):
-    if fonte not in {"coingecko", "openfda"} or dias != 7:
-        raise ValueError("Escolha a fonte da atividade e sete dias.")
-    return {"fonte": fonte, "dias": dias}
+from airflow.sdk import get_current_context
 
 
-@task
-def ultimo_preco_diario(dados):
-    if dados["fonte"] != "coingecko":
-        raise ValueError("Use a série BTC/USD.")
-    return {**dados, "metrica": "preco_usd"}
-
-
-@task
-def contar_por_dia(dados):
-    if dados["fonte"] != "openfda":
-        raise ValueError("Use as notificações da openFDA.")
-    return {**dados, "metrica": "quantidade"}
-
-
-@task
-def validar(serie):
-    if "metrica" not in serie or serie["dias"] != 7:
-        raise ValueError("Confira a agregação diária.")
-    return serie
-
-
-@task
-def publicar(linhas):
-    print(f"Simulação local de {linhas['dias']} dias de {linhas['metrica']}. Nenhuma tabela alterada.")
+def fim_utc():
+    """Exclusive end of the collection window."""
+    return get_current_context()["dag_run"].start_date.astimezone(timezone.utc).date()
