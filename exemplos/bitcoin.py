@@ -13,15 +13,15 @@ TABELA_DESTINO = "exercicio-7.2-MEU-NOME"
 def pipeline():
     @task
     def extrair():
-        pass  # TODO Faça a requisição GET e devolva o JSON.
+        pass  
 
     @task
     def transformar(dados):
-        pass  # TODO Produza sete linhas com dia e preco_usd.
+        pass  
 
     @task
     def publicar(linhas):
-        pass  # TODO Carregue as linhas em TABELA_DESTINO e aguarde o resultado.
+        pass  
 
     # TODO Encadeie as três tarefas.
 
