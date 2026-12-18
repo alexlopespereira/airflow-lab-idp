@@ -9,7 +9,7 @@ from aula07 import fim_utc
 TABELA_DESTINO = "exercicio-7.2-MEU-NOME"
 
 
-@dag(dag_id="exercicio-7.2-MEU-NOME", schedule=None, catchup=False)
+@dag(dag_id=TABELA_DESTINO, schedule=None, catchup=False)
 def pipeline():
     @task
     def extrair():
