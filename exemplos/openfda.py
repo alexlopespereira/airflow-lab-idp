@@ -8,7 +8,7 @@ from google.cloud import bigquery
 TABELA_DESTINO = "exercicio-7.3-MEU-NOME"
 
 
-@dag(dag_id="exercicio-7.3-MEU-NOME", schedule=None, catchup=False)
+@dag(dag_id=TABELA_DESTINO, schedule=None, catchup=False)
 def pipeline():
     @task
     def extrair():
