@@ -3,7 +3,7 @@ from pathlib import Path
 from airflow.sdk import dag, task
 
 DAG_ID = 'hello_a4ef174d89e4da353'
-REVISION = '82587216bb3c3eb98d4cfc10b337e2a7'
+REVISION = 'cf5fdcdd2ae7bd511568d869d516d53a'
 # The display name lives only in the private Composer bucket.
 _name_file = Path(__file__).with_suffix(".txt")
 DISPLAY_NAME = _name_file.read_text(encoding="utf-8").strip() if _name_file.is_file() else DAG_ID
